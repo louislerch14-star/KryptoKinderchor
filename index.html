@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krypto Kinderchor</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --card-hover: #1a2130;
+      --accent: #00f5a0;
+      --accent-2: #00d9f5;
+      --text: #eef2f7;
+      --muted: #8b9bb4;
+      --border: #232c3d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #122230, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.2rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(0, 245, 160, 0.12);
+      border: 1px solid rgba(0, 245, 160, 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #061014;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 245, 160, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-hover);
+    }
+
+    /* Visualizer */
+    .visualizer {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      height: 55px;
+      margin-top: 2.5rem;
+    }
+
+    .bar {
+      width: 8px;
+      background: linear-gradient(to top, var(--accent), var(--accent-2));
+      border-radius: 4px;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { height: 12px; opacity: 0.5; }
+      50% { height: 50px; opacity: 1; }
+    }
+
+    /* Stats / Ticker */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0 3.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-top: 0.3rem;
+      color: var(--accent);
+    }
+
+    section {
+      margin-top: 3.5rem;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tour-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .tour-date {
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .join-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 600px;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    #status-msg {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">⛏️ Krypto Kinderchor</div>
+      <div class="nav-links">
+        <a href="#stimmen">Stimmen</a>
+        <a href="#termine">Konzerte</a>
+        <a href="#mitmachen">Mitmachen</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Live auf Block #42069 • 100% Dezentral</span>
+      <h1>Wir singen nicht für Ruhm.<br>Wir singen für die Blockchain.</h1>
+      <p>
+        Der <strong>Krypto Kinderchor</strong> bringt harmonische Töne direkt ins Web3.
+        Jeder schiefe Ton wird auf ewig in der Chain gespeichert – keine Ausreden, nur reiner Bass und Sopran.
+      </p>
+      <div class="btn-group">
+        <a href="#mitmachen" class="btn btn-primary">Jetzt Wallet &amp; Stimme verbinden</a>
+        <button class="btn btn-secondary" onclick="mineSong()">🎵 Neuen Ton minen</button>
+      </div>
+
+      <div class="visualizer" id="visualizer"></div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Geminte Töne</div>
+        <div class="stat-value" id="ton-counter">1337</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Aktive Chormitglieder</div>
+        <div class="stat-value">42 Nodes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Kurs: $LAUT Coin</div>
+        <div class="stat-value" id="coin-price">0,42 €</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lautstärke-Level</div>
+        <div class="stat-value">118 dB</div>
+      </div>
+    </div>
+
+    <section id="stimmen">
+      <h2>Unsere Stimmgruppen</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>⚡ Sopran-Validators</h3>
+          <p>Die höchsten Frequenzen im Netzwerk. Sorgen dafür, dass selbst die Nachbarschaft jeden Block bestätigt.</p>
+        </div>
+        <div class="card">
+          <h3>🔗 Alt-Miner</h3>
+          <p>Stabiler Rückhalt in der Mitte. Arbeiten unermüdlich im Hintergrund und halten den Takt zusammen.</p>
+        </div>
+        <div class="card">
+          <h3>Bass-Whales</h3>
+          <p>Selten, aber wenn sie einsetzen, wackelt der ganze Kurs – und die Fensterscheiben gleich mit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="termine">
+      <h2>Nächste Auftritte (Roadmap)</h2>
+      <div class="tour-item">
+        <div>
+          <strong>Q1 – Pausenhallen-Open-Air</strong><br>
+          <span style="color: var(--muted);">Große Bühne, volles Speakon-Setup</span>
+        </div>
+        <span class="tour-date">15. Januar</span>
+      </div>
+      <div class="tour-item">
+        <div>
+          <strong>Q2 – Livestream auf der Blockchain</strong><br>
+          <span style="color: var(--muted);">Weltexklusive Premiere von "Hodl die Note"</span>
+        </div>
+        <span class="tour-date">22. April</span>
+      </div>
+      <div class="tour-item">
+        <div>
+          <strong>Q3 – Sommer-Konzert "To The Moon"</strong><br>
+          <span style="color: var(--muted);">Eintritt: 1 Block-Coin oder ein Eis</span>
+        </div>
+        <span class="tour-date">10. Juli</span>
+      </div>
+    </section>
+
+    <section id="mitmachen">
+      <h2>Probetraining anmelden</h2>
+      <div class="join-form">
+        <form onsubmit="handleJoin(event)">
+          <div class="form-group">
+            <label for="name">Dein Name / Gamertag</label>
+            <input type="text" id="name" placeholder="z.B. CryptoSänger99" required />
+          </div>
+          <div class="form-group">
+            <label for="voice">Deine Stimmgruppe</label>
+            <select id="voice">
+              <option value="Sopran-Validator">Sopran-Validator (hoch)</option>
+              <option value="Alt-Miner">Alt-Miner (mittel)</option>
+              <option value="Bass-Whale">Bass-Whale (tief)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Anmeldung in die Chain schreiben
+          </button>
+          <div id="status-msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Krypto Kinderchor • Keine Anlageberatung, nur Gesang.
+  </footer>
+
+  <script>
+    // Visualizer-Balken erzeugen
+    const visualizer = document.getElementById('visualizer');
+    for (let i = 0; i < 18; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.animationDelay = `${i * 0.08}s`;
+      visualizer.appendChild(bar);
+    }
+
+    // Interaktiver Ton-Miner
+    let tonCount = 1337;
+    let coinPrice = 0.42;
+
+    function mineSong() {
+      tonCount += Math.floor(Math.random() * 5) + 1;
+      coinPrice = +(coinPrice + (Math.random() * 0.05)).toFixed(2);
+      document.getElementById('ton-counter').textContent = tonCount;
+      document.getElementById('coin-price').textContent = coinPrice.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    // Formular-Feedback
+    function handleJoin(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const voice = document.getElementById('voice').value;
+      const msg = document.getElementById('status-msg');
+      msg.textContent = `Stark, ${name}! Du wurdest als "${voice}" erfolgreich in Block #${Math.floor(Math.random() * 9000 + 1000)} bestätigt.`;
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
