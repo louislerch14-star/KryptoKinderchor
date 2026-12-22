@@ -3,454 +3,631 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krypto Kinderchor</title>
+  <title>Krypto Kinderchor – Wo Krypt auf Cambridge trifft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --card-hover: #1a2130;
-      --accent: #00f5a0;
-      --accent-2: #00d9f5;
-      --text: #eef2f7;
-      --muted: #8b9bb4;
-      --border: #232c3d;
+      --bg: #faf8f4;
+      --surface: #f2eee6;
+      --dark: #14211b;
+      --dark-soft: #1d2f27;
+      --gold: #b08d57;
+      --gold-light: #d2b483;
+      --text: #1c1c1a;
+      --muted: #5a5a55;
+      --border: rgba(28, 28, 26, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: radial-gradient(circle at top right, #122230, var(--bg) 55%);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 14, 20, 0.85);
-      backdrop-filter: blur(10px);
-      position: sticky;
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
       top: 0;
-      z-index: 100;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 1000;
+      transition: width 0.08s linear;
     }
 
-    .nav {
-      max-width: 1100px;
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 900;
+      padding: 1.1rem 2rem;
+      transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 0.75rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
     }
 
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .brand span {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
     }
 
     .nav-links a {
-      color: var(--muted);
       text-decoration: none;
-      margin-left: 1.2rem;
+      color: var(--text);
+      font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.2s;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--gold);
     }
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+    .nav-cta {
+      padding: 0.55rem 1.25rem;
+      border: 1px solid var(--dark);
+      color: var(--dark) !important;
+      transition: all 0.25s ease !important;
     }
 
+    .nav-cta:hover {
+      background: var(--dark);
+      color: var(--bg) !important;
+    }
+
+    /* Hero Section */
     .hero {
-      text-align: center;
-      padding: 3rem 1rem 3.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 4rem;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(0, 245, 160, 0.12);
-      border: 1px solid rgba(0, 245, 160, 0.35);
-      color: var(--accent);
-      font-size: 0.85rem;
+    .hero-text {
+      flex: 1.1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
       font-weight: 600;
       margin-bottom: 1.2rem;
+      display: block;
     }
 
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -1px;
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+      color: var(--dark);
+      margin-bottom: 1.5rem;
     }
 
-    .hero p {
+    .hero-slogan {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
       color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 2rem;
-      font-size: 1.1rem;
+      margin-bottom: 2.2rem;
+      max-width: 540px;
     }
 
-    .btn-group {
+    .hero-actions {
       display: flex;
-      justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 0.85rem 1.6rem;
-      border-radius: 10px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.8rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.15s, box-shadow 0.2s;
+      transition: all 0.3s ease;
+      border: 1px solid var(--dark);
     }
 
-    .btn-primary {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #061014;
+    .btn-dark {
+      background: var(--dark);
+      color: var(--bg);
     }
 
-    .btn-primary:hover {
+    .btn-dark:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(0, 245, 160, 0.25);
     }
 
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--dark);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      flex: 0.9;
+      position: relative;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      box-shadow: 24px 24px 0 var(--surface);
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      background: var(--card-hover);
+    /* Sections */
+    .section {
+      padding: 6.5rem 2rem;
     }
 
-    /* Visualizer */
-    .visualizer {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 6px;
-      height: 55px;
-      margin-top: 2.5rem;
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .bar {
-      width: 8px;
-      background: linear-gradient(to top, var(--accent), var(--accent-2));
-      border-radius: 4px;
-      animation: bounce 1.2s ease-in-out infinite;
+    .section-dark {
+      background: var(--dark);
+      color: var(--bg);
     }
 
-    @keyframes bounce {
-      0%, 100% { height: 12px; opacity: 0.5; }
-      50% { height: 50px; opacity: 1; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    /* Stats / Ticker */
-    .stats {
+    .split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin: 2rem 0 3.5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
     }
 
-    .stat-card {
-      background: var(--card);
+    .split-img {
+      width: 100%;
+      height: auto;
+      display: block;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
+      box-shadow: -18px 18px 0 rgba(176, 141, 87, 0.16);
+      object-fit: cover;
     }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-top: 0.3rem;
-      color: var(--accent);
-    }
-
-    section {
-      margin-top: 3.5rem;
-    }
-
-    section h2 {
-      font-size: 1.8rem;
+    .section h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
       margin-bottom: 1.2rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-2);
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.2rem;
-    }
-
-    .card p {
+    .section p {
       color: var(--muted);
-      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
     }
 
-    .tour-item {
+    .section-dark p {
+      color: rgba(250, 248, 244, 0.78);
+    }
+
+    /* Hymne Box */
+    .hymne-box {
+      background: var(--dark-soft);
+      border: 1px solid rgba(210, 180, 131, 0.28);
+      padding: 3rem;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hymne-box h2 {
+      color: var(--bg);
+      margin-bottom: 0.8rem;
+    }
+
+    .hymne-box .quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .hymne-note {
+      margin-top: 1.2rem;
+      font-size: 0.85rem !important;
+      color: rgba(250, 248, 244, 0.55) !important;
+    }
+
+    /* Stimmen Grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+      margin-top: 3rem;
+    }
+
+    .pillar {
+      border-top: 2px solid var(--gold);
+      padding-top: 1.4rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3.5rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.1rem 1.4rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 0.8rem;
       flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
       gap: 0.8rem;
     }
 
-    .tour-date {
-      font-weight: 700;
-      color: var(--accent-2);
+    .footer-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
-    .join-form {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
-      max-width: 600px;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.9rem;
+    .footer-copy {
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    input, select {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
+    .reveal.from-left {
+      transform: translateX(-34px);
     }
 
-    #status-msg {
-      margin-top: 1rem;
-      font-weight: 600;
-      color: var(--accent);
+    .reveal.from-right {
+      transform: translateX(34px);
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        padding-top: 6.5rem;
+        gap: 3rem;
+      }
+      .split {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+      .hymne-box {
+        padding: 2rem 1.4rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav">
-      <div class="logo">⛏️ Krypto Kinderchor</div>
-      <div class="nav-links">
-        <a href="#stimmen">Stimmen</a>
-        <a href="#termine">Konzerte</a>
-        <a href="#mitmachen">Mitmachen</a>
-      </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header id="header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo.jpg" alt="Krypto Kinderchor Logo" />
+        <span>Krypto Kinderchor</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#leitbild">Leitbild</a>
+        <a href="#tradition">Tradition &amp; Währung</a>
+        <a href="#hymne">Hymne</a>
+        <a href="#stimmen" class="nav-cta">Chorgruppen</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- Hero -->
     <section class="hero">
-      <span class="badge">Live auf Block #42069 • 100% Dezentral</span>
-      <h1>Wir singen nicht für Ruhm.<br>Wir singen für die Blockchain.</h1>
-      <p>
-        Der <strong>Krypto Kinderchor</strong> bringt harmonische Töne direkt ins Web3.
-        Jeder schiefe Ton wird auf ewig in der Chain gespeichert – keine Ausreden, nur reiner Bass und Sopran.
-      </p>
-      <div class="btn-group">
-        <a href="#mitmachen" class="btn btn-primary">Jetzt Wallet &amp; Stimme verbinden</a>
-        <button class="btn btn-secondary" onclick="mineSong()">🎵 Neuen Ton minen</button>
+      <div class="hero-text reveal">
+        <span class="eyebrow">Est. in Harmonie &amp; Gemeinschaft</span>
+        <h1>Krypto Kinderchor</h1>
+        <p class="hero-slogan">
+          „Wo Krypt auf Cambridge trifft und Musik Generationen verbindet.“
+        </p>
+        <div class="hero-actions">
+          <a href="#hymne" class="btn btn-dark">Unsere Hymne anhören</a>
+          <a href="#leitbild" class="btn btn-outline">Mehr erfahren</a>
+        </div>
       </div>
 
-      <div class="visualizer" id="visualizer"></div>
+      <div class="hero-visual reveal from-right delay-1">
+        <img src="logo.jpg" alt="Offizielles Wappen des Krypto Kinderchors" id="heroParallax" />
+      </div>
     </section>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-label">Geminte Töne</div>
-        <div class="stat-value" id="ton-counter">1337</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Aktive Chormitglieder</div>
-        <div class="stat-value">42 Nodes</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Kurs: $LAUT Coin</div>
-        <div class="stat-value" id="coin-price">0,42 €</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Lautstärke-Level</div>
-        <div class="stat-value">118 dB</div>
-      </div>
-    </div>
-
-    <section id="stimmen">
-      <h2>Unsere Stimmgruppen</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>⚡ Sopran-Validators</h3>
-          <p>Die höchsten Frequenzen im Netzwerk. Sorgen dafür, dass selbst die Nachbarschaft jeden Block bestätigt.</p>
+    <!-- Slogan & Leitbild -->
+    <section class="section section-alt" id="leitbild">
+      <div class="container split">
+        <div class="reveal from-left">
+          <img src="slogan.jpg" alt="Krypto Kinderchor – Wo Krypt auf Cambridge trifft" class="split-img" />
         </div>
-        <div class="card">
-          <h3>🔗 Alt-Miner</h3>
-          <p>Stabiler Rückhalt in der Mitte. Arbeiten unermüdlich im Hintergrund und halten den Takt zusammen.</p>
-        </div>
-        <div class="card">
-          <h3>Bass-Whales</h3>
-          <p>Selten, aber wenn sie einsetzen, wackelt der ganze Kurs – und die Fensterscheiben gleich mit.</p>
+        <div class="reveal from-right delay-1">
+          <span class="eyebrow">Unser Leitbild</span>
+          <h2>Klang, Kultur und Zusammenhalt</h2>
+          <p>
+            Der Krypto Kinderchor steht für die besondere Verbindung aus klassischer Chortradition
+            und modernem Gemeinschaftsgeist. Inspiriert von der zeitlosen Eleganz britischer Chorschulen
+            und der Energie einer neuen Generation entsteht Musik, die bleibt.
+          </p>
+          <p>
+            <strong>„Wo Krypt auf Cambridge trifft und Musik Generationen verbindet.“</strong> –
+            Dieser Leitgedanke begleitet jede Probe, jedes Konzert und jede Stimme in unserem Ensemble.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="termine">
-      <h2>Nächste Auftritte (Roadmap)</h2>
-      <div class="tour-item">
-        <div>
-          <strong>Q1 – Pausenhallen-Open-Air</strong><br>
-          <span style="color: var(--muted);">Große Bühne, volles Speakon-Setup</span>
+    <!-- Geldscheine / Tradition -->
+    <section class="section" id="tradition">
+      <div class="container split">
+        <div class="reveal from-left">
+          <span class="eyebrow">Identität &amp; Wert</span>
+          <h2>Mehr als nur Noten auf Papier</h2>
+          <p>
+            Musik ist eine eigene Währung – sie verliert nicht an Wert, sondern wächst mit jedem
+            gemeinsamen Auftritt. Unsere eigenen Chor-Geldscheine symbolisieren genau diesen
+            besonderen Stellenwert von Kultur, Engagement und Teamgeist.
+          </p>
+          <p>
+            Jeder Auftritt, jede Probe und jeder Applaus sind Investitionen in Erinnerungen,
+            die Generationen überdauern.
+          </p>
         </div>
-        <span class="tour-date">15. Januar</span>
-      </div>
-      <div class="tour-item">
-        <div>
-          <strong>Q2 – Livestream auf der Blockchain</strong><br>
-          <span style="color: var(--muted);">Weltexklusive Premiere von "Hodl die Note"</span>
+        <div class="reveal from-right delay-1">
+          <img src="geldscheine.jpg" alt="Geldscheine des Krypto Kinderchors" class="split-img" style="box-shadow: 18px 18px 0 rgba(20, 33, 27, 0.1);" />
         </div>
-        <span class="tour-date">22. April</span>
-      </div>
-      <div class="tour-item">
-        <div>
-          <strong>Q3 – Sommer-Konzert "To The Moon"</strong><br>
-          <span style="color: var(--muted);">Eintritt: 1 Block-Coin oder ein Eis</span>
-        </div>
-        <span class="tour-date">10. Juli</span>
       </div>
     </section>
 
-    <section id="mitmachen">
-      <h2>Probetraining anmelden</h2>
-      <div class="join-form">
-        <form onsubmit="handleJoin(event)">
-          <div class="form-group">
-            <label for="name">Dein Name / Gamertag</label>
-            <input type="text" id="name" placeholder="z.B. CryptoSänger99" required />
+    <!-- Hymne -->
+    <section class="section section-dark" id="hymne">
+      <div class="container">
+        <div class="hymne-box reveal">
+          <span class="eyebrow" style="color: var(--gold-light);">Offizielle Chorhymne</span>
+          <h2>Die Hymne des Krypto Kinderchors</h2>
+          <p class="quote">„Wo Krypt auf Cambridge trifft und Musik Generationen verbindet.“</p>
+          <p>
+            Höre dir unsere offizielle Hymne in voller Länge an – der Klang, der unseren Chor ausmacht.
+          </p>
+          <div style="margin-top: 2rem;">
+            <a
+              href="https://aimusicgen.ai/share/0bd1152e-5fba-4fa6-aa83-e089abef6134"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              ▶ Hymne abspielen
+            </a>
           </div>
-          <div class="form-group">
-            <label for="voice">Deine Stimmgruppe</label>
-            <select id="voice">
-              <option value="Sopran-Validator">Sopran-Validator (hoch)</option>
-              <option value="Alt-Miner">Alt-Miner (mittel)</option>
-              <option value="Bass-Whale">Bass-Whale (tief)</option>
-            </select>
+          <p class="hymne-note">
+            Öffnet den offiziellen Audio-Player in einem neuen Tab.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chorgruppen / Werte -->
+    <section class="section" id="stimmen">
+      <div class="container">
+        <div class="reveal" style="max-width: 640px;">
+          <span class="eyebrow">Aufbau &amp; Ensemble</span>
+          <h2>Drei Säulen eines Klangs</h2>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal delay-1">
+            <h3>Tradition</h3>
+            <p>
+              Klare Stimmbildung, saubere Intonation und ein Repertoire, das klassische Chorwerke
+              mit moderner Ausdruckskraft verbindet.
+            </p>
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            Anmeldung in die Chain schreiben
-          </button>
-          <div id="status-msg"></div>
-        </form>
+          <div class="pillar reveal delay-2">
+            <h3>Gemeinschaft</h3>
+            <p>
+              Bei uns zählt jede einzelne Stimme. Jung und Alt wachsen musikalisch zusammen und
+              stehen geschlossen auf der Bühne.
+            </p>
+          </div>
+          <div class="pillar reveal delay-3">
+            <h3>Zukunft</h3>
+            <p>
+              Mit frischen Ideen, eigener Identität und Mut zu neuen Wegen machen wir Chormusik
+              für die nächste Generation erlebbar.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 Krypto Kinderchor • Keine Anlageberatung, nur Gesang.
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="Krypto Kinderchor Logo" />
+        <span class="serif" style="font-size: 1.2rem; font-weight: 700;">Krypto Kinderchor</span>
+      </div>
+      <div class="footer-copy">
+        © 2026 Krypto Kinderchor · Wo Krypt auf Cambridge trifft und Musik Generationen verbindet.
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Visualizer-Balken erzeugen
-    const visualizer = document.getElementById('visualizer');
-    for (let i = 0; i < 18; i++) {
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      bar.style.animationDelay = `${i * 0.08}s`;
-      visualizer.appendChild(bar);
-    }
+    // Scroll Progress Bar & Sticky Header
+    const scrollProgress = document.getElementById('scrollProgress');
+    const header = document.getElementById('header');
+    const heroParallax = document.getElementById('heroParallax');
 
-    // Interaktiver Ton-Miner
-    let tonCount = 1337;
-    let coinPrice = 0.42;
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${percent}%`;
 
-    function mineSong() {
-      tonCount += Math.floor(Math.random() * 5) + 1;
-      coinPrice = +(coinPrice + (Math.random() * 0.05)).toFixed(2);
-      document.getElementById('ton-counter').textContent = tonCount;
-      document.getElementById('coin-price').textContent = coinPrice.toFixed(2).replace('.', ',') + ' €';
-    }
+      if (scrollTop > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
 
-    // Formular-Feedback
-    function handleJoin(event) {
-      event.preventDefault();
-      const name = document.getElementById('name').value;
-      const voice = document.getElementById('voice').value;
-      const msg = document.getElementById('status-msg');
-      msg.textContent = `Stark, ${name}! Du wurdest als "${voice}" erfolgreich in Block #${Math.floor(Math.random() * 9000 + 1000)} bestätigt.`;
-      event.target.reset();
-    }
+      // Dezenter Parallax-Effekt im Hero
+      if (heroParallax && scrollTop < window.innerHeight) {
+        heroParallax.style.transform = `translateY(${scrollTop * 0.08}px)`;
+      }
+    });
+
+    // Smooth Scroll Reveal mit IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: '0px 0px -40px 0px'
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
